@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization
+  xmlns="http://wixtoolset.org/schemas/v4/wxl"
+  Culture="ja-JP"
+  Codepage="932">
+
+  <!-- ウィザード共通 -->
+  <String Id="WelcomeTitle">PCLink セットアップへようこそ</String>
+  <String Id="WelcomeBody">このウィザードでは PCLink をインストールします。\n\nインストールを開始する前に、他のアプリケーションをすべて終了することをお勧めします。</String>
+
+  <String Id="LicenseTitle">使用許諾契約書</String>
+  <String Id="LicenseAccept">使用許諾契約書に同意します (&amp;A)</String>
+  <String Id="LicenseDecline">使用許諾契約書に同意しません (&amp;D)</String>
+
+  <String Id="FolderTitle">インストール先フォルダー</String>
+  <String Id="FolderBody">PCLink のインストール先フォルダーを指定してください。</String>
+  <String Id="FolderChange">変更(&amp;C)...</String>
+
+  <String Id="ConfirmTitle">インストールの準備ができました</String>
+  <String Id="ConfirmBody">「インストール」をクリックするとインストールが開始されます。</String>
+
+  <String Id="ProgressTitle">インストール中...</String>
+  <String Id="ProgressBody">PCLink をインストールしています。しばらくお待ちください。</String>
+
+  <String Id="FinishTitle">インストールが完了しました</String>
+  <String Id="FinishBody">PCLink のインストールが正常に完了しました。</String>
+
+  <!-- ボタン -->
+  <String Id="ButtonInstall">インストール(&amp;I)</String>
+  <String Id="ButtonNext">次へ(&amp;N) &gt;</String>
+  <String Id="ButtonBack">&lt; 戻る(&amp;B)</String>
+  <String Id="ButtonCancel">キャンセル</String>
+  <String Id="ButtonFinish">完了(&amp;F)</String>
+
+  <!-- エラー -->
+  <String Id="ErrorDowngrade">より新しいバージョンの PCLink がすでにインストールされています。</String>
+  <String Id="ErrorRunning">PCLink が実行中です。終了してからインストールしてください。</String>
+
+  <!-- 機能名 -->
+  <String Id="FeatureHost">PCLink ホストアプリ（メインPC用）</String>
+  <String Id="FeatureDevice">PCLink デバイスアプリ（サブPC用）</String>
+
+</WixLocalization>

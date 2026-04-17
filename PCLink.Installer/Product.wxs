@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package
+    Name="PCLink"
+    Manufacturer="PCLink Project"
+    Version="1.0.0.0"
+    Language="1041"
+    Codepage="932"
+    UpgradeCode="A1B2C3D4-E5F6-7890-ABCD-EF1234567890">
+
+    <SummaryInformation Description="PCLink インストーラー" />
+
+    <!-- アップグレード処理 -->
+    <MajorUpgrade
+      DowngradeErrorMessage="より新しいバージョンがすでにインストールされています。"
+      Schedule="afterInstallInitialize" />
+
+    <!-- メディア -->
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- UI -->
+    <ui:WixUI Id="WixUI_InstallDir" />
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+
+    <!-- インストール先ディレクトリ -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="PCLINK_DIR" Name="PCLink">
+        <Directory Id="HOST_DIR"   Name="Host" />
+        <Directory Id="DEVICE_DIR" Name="Device" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="STARTMENU_DIR" Name="PCLink" />
+    </StandardDirectory>
+
+    <!-- ────────────────────────────────────────────────────────────────── -->
+    <!-- ホストアプリ コンポーネント                                        -->
+    <!-- ────────────────────────────────────────────────────────────────── -->
+    <ComponentGroup Id="HostAppComponents" Directory="HOST_DIR">
+
+      <Component Id="HostExe" Guid="11111111-1111-1111-1111-111111111101">
+        <File Id="HostExeFile"
+              Source="$(var.HostAppDir)PCLink.Host.App.exe"
+              KeyPath="yes" />
+      </Component>
+
+      <!-- デスクトップ ショートカット -->
+      <Component Id="HostDesktopShortcut" Guid="11111111-1111-1111-1111-111111111102"
+                 Directory="DesktopFolder">
+        <Shortcut Id="HostDesktopSC"
+                  Name="PCLink ホスト"
+                  Description="PCLink ホストアプリケーション"
+                  Target="[HOST_DIR]PCLink.Host.App.exe"
+                  WorkingDirectory="HOST_DIR" />
+        <RemoveFolder Id="RemoveHostDesktopFolder" On="uninstall" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\PCLink\Host"
+                       Name="DesktopShortcut"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <!-- スタートメニュー ショートカット -->
+      <Component Id="HostStartMenuShortcut" Guid="11111111-1111-1111-1111-111111111103"
+                 Directory="STARTMENU_DIR">
+        <Shortcut Id="HostStartMenuSC"
+                  Name="PCLink ホスト"
+                  Description="PCLink ホストアプリケーション"
+                  Target="[HOST_DIR]PCLink.Host.App.exe"
+                  WorkingDirectory="HOST_DIR" />
+        <RemoveFolder Id="RemoveStartMenuHostFolder" On="uninstall" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\PCLink\Host"
+                       Name="StartMenuShortcut"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+    </ComponentGroup>
+
+    <!-- ────────────────────────────────────────────────────────────────── -->
+    <!-- デバイスアプリ コンポーネント                                      -->
+    <!-- ────────────────────────────────────────────────────────────────── -->
+    <ComponentGroup Id="DeviceAppComponents" Directory="DEVICE_DIR">
+
+      <Component Id="DeviceExe" Guid="22222222-2222-2222-2222-222222222201">
+        <File Id="DeviceExeFile"
+              Source="$(var.DeviceAppDir)PCLink.Device.App.exe"
+              KeyPath="yes" />
+      </Component>
+
+      <!-- デスクトップ ショートカット -->
+      <Component Id="DeviceDesktopShortcut" Guid="22222222-2222-2222-2222-222222222202"
+                 Directory="DesktopFolder">
+        <Shortcut Id="DeviceDesktopSC"
+                  Name="PCLink デバイス"
+                  Description="PCLink デバイスアプリケーション"
+                  Target="[DEVICE_DIR]PCLink.Device.App.exe"
+                  WorkingDirectory="DEVICE_DIR" />
+        <RemoveFolder Id="RemoveDeviceDesktopFolder" On="uninstall" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\PCLink\Device"
+                       Name="DesktopShortcut"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <!-- スタートメニュー ショートカット -->
+      <Component Id="DeviceStartMenuShortcut" Guid="22222222-2222-2222-2222-222222222203"
+                 Directory="STARTMENU_DIR">
+        <Shortcut Id="DeviceStartMenuSC"
+                  Name="PCLink デバイス"
+                  Description="PCLink デバイスアプリケーション"
+                  Target="[DEVICE_DIR]PCLink.Device.App.exe"
+                  WorkingDirectory="DEVICE_DIR" />
+        <RemoveFolder Id="RemoveStartMenuDeviceFolder" On="uninstall" />
+        <RegistryValue Root="HKCU"
+                       Key="Software\PCLink\Device"
+                       Name="StartMenuShortcut"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+    </ComponentGroup>
+
+    <!-- ────────────────────────────────────────────────────────────────── -->
+    <!-- Feature ツリー                                                     -->
+    <!-- ────────────────────────────────────────────────────────────────── -->
+    <Feature Id="ProductFeature" Title="PCLink" Level="1">
+      <Feature Id="HostFeature" Title="PCLink ホストアプリ" Level="1"
+               Description="メインPC側のアプリケーションです。">
+        <ComponentGroupRef Id="HostAppComponents" />
+      </Feature>
+      <Feature Id="DeviceFeature" Title="PCLink デバイスアプリ" Level="1"
+               Description="サブPC側のアプリケーションです。">
+        <ComponentGroupRef Id="DeviceAppComponents" />
+      </Feature>
+    </Feature>
+
+  </Package>
+</Wix>

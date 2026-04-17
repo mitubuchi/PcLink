@@ -1,0 +1,16 @@
+<Project Sdk="WixToolset.Sdk/4.0.5">
+
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <ProductCode>*</ProductCode>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <!-- Publish 済みバイナリの出力先 -->
+    <HostAppDir>$(MSBuildThisFileDirectory)..\PCLink.Host.App\bin\Release\net8.0-windows\publish\</HostAppDir>
+    <DeviceAppDir>$(MSBuildThisFileDirectory)..\PCLink.Device.App\bin\Release\net8.0-windows\publish\</DeviceAppDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <WixExtension Include="WixToolset.UI.wixext" />
+  </ItemGroup>
+
+</Project>

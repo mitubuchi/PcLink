@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bundle.wxs — .NET 8 ランタイムを同梱するブートストラッパー定義。
+  単独インストーラーとして使用する場合は Bundle プロジェクトを別途作成し、
+  このファイルを参照してください。
+
+  ビルド方法:
+    dotnet build PCLink.Installer.wixproj -c Release
+    wix build Bundle.wxs -o PCLinkSetup.exe -ext WixToolset.BootstrapperApplications.wixext
+
+  注意:
+    .NET 8 ランタイムのダウンロード URL はリリースごとに変わります。
+    最新 URL は https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe で確認してください。
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+
+  <Bundle
+    Name="PCLink セットアップ"
+    Version="1.0.0.0"
+    Manufacturer="PCLink Project"
+    UpgradeCode="B2C3D4E5-F6A7-8901-BCDE-F12345678901">
+
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication
+        LicenseUrl=""
+        Theme="hyperlinkLicense"
+        LogoFile="logo.png" />
+    </BootstrapperApplication>
+
+    <Chain>
+      <!-- .NET 8 Windows Desktop ランタイム (未インストール時のみダウンロード) -->
+      <ExePackage
+        Id="DotNet8Runtime"
+        Name=".NET 8 Windows Desktop Runtime"
+        DetectCondition="NETFRAMEWORK48"
+        DownloadUrl="https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe"
+        InstallCommand="/install /quiet /norestart"
+        RepairCommand="/repair /quiet /norestart"
+        UninstallCommand="/uninstall /quiet /norestart"
+        Vital="yes"
+        PerMachine="yes" />
+
+      <!-- PCLink MSI パッケージ -->
+      <MsiPackage
+        Id="PCLinkMsi"
+        Name="PCLink"
+        SourceFile="PCLink.Installer.msi"
+        Vital="yes" />
+    </Chain>
+
+  </Bundle>
+</Wix>
